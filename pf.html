@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Tamás Molnár – Portfolio</title>
+ <style>
+   /* Reset & Base */
+   *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+   html,body { width:100%; min-height:100%; background:#111; color:#e0e0e0; font-family:'Inter',sans-serif; overflow:auto; cursor:none; }
+   a { color:#1AC5B0; text-decoration:none; }
+   button { background:#1AC5B0; color:#000; border:none; padding:.6rem 1.2rem; border-radius:4px; font-weight:bold; cursor:pointer; }
+
+   /* Canvases */
+   canvas#bg-canvas,
+   canvas#cursor-canvas {
+     position:fixed; top:0; left:0;
+     width:100%; height:100%;
+     pointer-events:none;
+   }
+   canvas#bg-canvas { z-index:-1; }
+   canvas#cursor-canvas { z-index:9999; }
+
+   /* Layout */
+   .container { display:flex; min-height:100vh; position:relative; z-index:1; }
+   .sidebar { width:300px; background:#1a1a1a; padding:2rem; display:flex; flex-direction:column; gap:2rem; }
+   .section { margin-bottom:2rem; }
+   .section h3 { font-size:1rem; text-transform:uppercase; margin-bottom:.5rem; opacity:.7; }
+   .time-display { font-family:'Courier New',monospace; font-size:2rem; text-align:center; background:#222; padding:1rem; border-radius:8px; }
+   .connect { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; }
+   .connect a { background:#222; padding:1rem; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+   .me-txt, .skills-list, .exp-list { background:#222; padding:1rem; border-radius:8px; }
+   .skills-list ul, .exp-list ul { list-style:none; }
+   .skills-list li, .exp-list li { margin:.3rem 0; }
+   .main { flex:1; padding:2rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:2rem; }
+   .project-card { background:#1a1a1a; border-radius:8px; overflow:hidden; display:flex; flex-direction:column; transition:transform .3s ease, box-shadow .3s ease; }
+   .project-card img { width:100%; height:180px; object-fit:cover; }
+   .project-card:hover { transform:translate(-5px,-5px); box-shadow:-10px 10px 20px rgba(26,197,176,0.6); }
+   .card-content { padding:1rem; flex:1; display:flex; flex-direction:column; }
+   .card-content h4 { margin-bottom:.5rem; }
+   .card-content p { flex:1; opacity:.8; font-size:.9rem; margin-bottom:1rem; }
+ </style>
+ <!-- GSAP -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+ <!-- Background & Cursor Canvases -->
+ <canvas id="bg-canvas"></canvas>
+ <canvas id="cursor-canvas"></canvas>
+
+ <div class="container">
+   <aside class="sidebar">
+     <div class="section cv-download">
+       <h3>Tamás Molnár</h3>
+       <p>Logistic Specialist & SAP Expert</p>
+       <p>Hamont-Achel <a href="mailto:gd_molnartamas@yahoo.com">gd_molnartamas@yahoo.com</a></p>
+	   <br>
+       <button onclick="location.href='CV.pdf'">Download My CV</button>
+     </div>
+     <div class="section me-txt">
+       <h3>About Me</h3>
+       👋 Hi, I'm Tamás Molnár, a process automation enthusiast and graphic designer. I focus on streamlining workflows through motion and code, crafting experiences that are expressive, systematic, and built to scale. Currently @DHL.
+     </div>
+     <div class="section">
+       <h3>My Local Time</h3>
+       <div class="time-display" id="time">--:--:--</div>
+     </div>
+     <div class="section">
+       <h3>Connect With Me</h3>
+       <div class="connect">
+         <a href="mailto:gd_molnartamas@yahoo.com">Email</a>
+         <a href="https://linkedin.com/in/gdtm" target="_blank">LinkedIn</a>
+         <a href="https://twitter.com/yourhandle" target="_blank">Twitter</a>
+         <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+       </div>
+     </div>
+     <div class="section skills-list">
+       <h3>Skills</h3>
+       <ul>
+         <li>Inventory & Warehouse Mgmt</li>
+         <li>SAP Operations & Logistics</li>
+         <li>JavaScript, Python, VBA</li>
+         <li>HTML5, CSS3, React & Node.js</li>
+         <li>Figma & Illustrator</li>
+       </ul>
+     </div>
+     <div class="section exp-list">
+       <h3>Experience</h3>
+       <ul>
+         <li>2022–Present: Key User - DHL Supply Chain</li>
+         <li>2020–2022: Material Handler - PVH Corp.</li>
+         <li>2018–2020: Web Content Manager - Bi-Bor-Asz Ltd.</li>
+         <li>2016–2018: Graphic Designer - Wolker Ltd.</li>
+       </ul>
+     </div>
+   </aside>
+   <main class="main">
+     <!-- Automation Projects -->
+     <div class="project-card">
+       <img src="assets/project-excel-vbs.png" alt="Excel Auto-Fill" />
+       <div class="card-content">
+         <h4>Excel Auto-Fill with VBS</h4>
+         <p>Developed a workbook where scanning an HU code populates transport orders instantly, reducing 2–3 minutes of manual entry to seconds and eliminating errors.</p>
+		 <p>Built with<br> - Microsoft VBS</p>
+       </div>
+     </div>
+     <div class="project-card">
+       <img src="assets/project-tms.png" alt="TMS Extension" />
+       <div class="card-content">
+         <h4>TMS Field Filling & Validation</h4>
+         <p>Built a JS extension to auto-fill and validate fields in a TMS, eradicating manual mistakes and accelerating workflows.</p>
+		 <p>Built with<br>- JavaScript</p>
+       </div>
+     </div>
+     <div class="project-card">
+       <img src="assets/project-email.png" alt="Email Automation" />
+       <div class="card-content">
+         <h4>Email Automation Script</h4>
+         <p>Created a Python tool to generate and send order emails with correct TO/CC and merged attachments, achieving 10× faster messaging.</p>
+		 <p>Built with:<br>- JavaScript <br>- Python</p>
+       </div>
+     </div>
+     <div class="project-card">
+       <img src="assets/project-manifest.png" alt="Manifest Merger" />
+       <div class="card-content">
+         <h4>Manifest Merger Tool</h4>
+         <p>Merges multiple manifests into one PDF with QR codes and item counts, cutting paperwork and speeding driver sign-off.</p>
+		 <p>Built with:<br>- JavaScript <br>- HTML & CSS</p>
+       </div>
+     </div>
+     <!-- Graphic Design Projects -->
+     <div class="project-card">
+       <img src="assets/project-design-boutique.png" alt="Boutique E-Commerce" />
+       <div class="card-content">
+         <h4>Boutique E-Commerce</h4>
+         <p>Elegant UI/UX for a designer clothing site with smooth user journeys and modern aesthetics.</p>
+		  <p>Built with:<br>- Laravel<br>- PhP<br>- JavaScript <br>- HTML & CSS</p>
+       </div>
+     </div>
+     <div class="project-card">
+       <img src="assets/project-design-shirts.png" alt="Shirt Art Collection" />
+       <div class="card-content">
+         <h4>Shirt Art Collection</h4>
+         <p>Crafted unique shirt artwork and mockups for my online retail integration.</p>
+		 <p>Built with:<br>- PhotoShop<br>- Illustrator<br>- JavaScript <br>- HTML & CSS <br>- React</p>
+       </div>
+     </div>
+     <div class="project-card">
+       <img src="assets/project-design-brochures.png" alt="Promotional Brochures" />
+       <div class="card-content">
+         <h4>Promotional Brochures</h4>
+         <p>Designed seasonal and annual brochures to boost corporate branding.</p>
+		 <p>Built with:<br>- PhotoShop<br>- Illustrator<br>- InDesign</p>
+       </div>
+     </div>
+     <div class="project-card">
+       <img src="assets/project-design-banners.png" alt="Web Banners" />
+       <div class="card-content">
+         <h4>Web Banners</h4>
+         <p>Developed animated banner ads and micro-interactions to elevate engagement.</p>
+		 <p>Built with:<br>- PhotoShop<br>- Illustrator</p>
+       </div>
+     </div>
+   </main>
+ </div>
+ <footer style="text-align:center; padding:1rem; opacity:.5;">© 2025 Tamás Molnár</footer>
+
+ <script>
+   // Background Animation
+   const bgCanvas = document.getElementById('bg-canvas');
+   const bgCtx = bgCanvas.getContext('2d');
+   let bw, bh;
+   function resizeBg() { bw = bgCanvas.width = window.innerWidth; bh = bgCanvas.height = window.innerHeight; }
+   window.addEventListener('resize', resizeBg); resizeBg();
+   const bParticles = [];
+   function initBg() { for(let i=0; i<100; i++) bParticles.push({ x:Math.random()*bw, y:Math.random()*bh, vx:(Math.random()-0.5)*0.5, vy:(Math.random()-0.5)*0.5, r:1+Math.random()*2 }); }
+   function drawBg() { bgCtx.fillStyle = 'rgba(17,17,17,0.3)'; bgCtx.fillRect(0,0,bw,bh); bgCtx.fillStyle='#1AC5B0'; bParticles.forEach(p=>{ bgCtx.beginPath(); bgCtx.arc(p.x,p.y,p.r,0,2*Math.PI); bgCtx.fill(); p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>bw) p.vx*=-1; if(p.y<0||p.y>bh) p.vy*=-1; }); requestAnimationFrame(drawBg); }
+   initBg(); drawBg();
+
+   // Real-Time Clock
+   const timeEl = document.getElementById('time'); function updateTime(){ timeEl.textContent = new Date().toLocaleTimeString(); } setInterval(updateTime,1000); updateTime();
+
+   // Cursor Trunk-like Effect
+   const cc = document.getElementById('cursor-canvas');
+   const ccCtx = cc.getContext('2d');
+   let cw, ch;
+   function resizeC() { cw = cc.width = window.innerWidth; ch = cc.height = window.innerHeight; }
+   window.addEventListener('resize', resizeC); resizeC();
+   let mx = cw/2, my = ch/2;
+   window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+const rings = [
+  // Ring group 1 – baseR: 12
+  { baseR: 9, amp: 2, speed: 0.03, points: 1200, color: 'rgba(26,197,176,0.6)', lineWidth: 0.6 },
+  { baseR: 9, amp: 6, speed: 0.07, points: 1200, color: 'rgba(26,197,176,0.4)', lineWidth: 0.4 },
+  { baseR: 9, amp: 11, speed: 0.11, points: 1200, color: 'rgba(26,197,176,0.3)', lineWidth: 0.3 },
+
+  // Ring group 2 – baseR: 15.5
+  { baseR: 10.5, amp: 4, speed: 0.02, points: 1400, color: 'rgba(26,197,176,0.7)', lineWidth: 0.6 },
+  { baseR: 10.5, amp: 9, speed: 0.05, points: 1400, color: 'rgba(26,197,176,0.45)', lineWidth: 0.5 },
+  { baseR: 10.5, amp: 13, speed: 0.095, points: 1400, color: 'rgba(26,197,176,0.25)', lineWidth: 0.4 },
+
+  // Ring group 3 – baseR: 17.8 (max allowed size)
+  { baseR: 13.8, amp: 3, speed: 0.015, points: 1600, color: 'rgba(26,197,176,0.55)', lineWidth: 0.6 },
+  { baseR: 13.8, amp: 8, speed: 0.04, points: 1600, color: 'rgba(26,197,176,0.35)', lineWidth: 0.5 },
+  { baseR: 13.8, amp: 14, speed: 0.099, points: 1600, color: 'rgba(26,197,176,0.2)', lineWidth: 0.3 }
+];
+   function drawCursorEffect() {
+     ccCtx.clearRect(0,0,cw,ch);
+     const time = performance.now();
+     rings.forEach((ring,idx) => {
+       ccCtx.beginPath(); ccCtx.strokeStyle = ring.color; ccCtx.lineWidth = ring.lineWidth;
+       const chaos = idx*0.5 + 1;
+       for(let i=0; i<=ring.points; i++){
+         const theta = (i/ring.points)*2*Math.PI;
+         const wob = Math.sin(theta*chaos + time*ring.speed)*ring.amp;
+         const r = ring.baseR + wob;
+         const x = mx + Math.cos(theta)*r;
+         const y = my + Math.sin(theta)*r;
+         i===0? ccCtx.moveTo(x,y): ccCtx.lineTo(x,y);
+       }
+       ccCtx.closePath(); ccCtx.stroke();
+     });
+     // center circle
+     ccCtx.beginPath(); ccCtx.strokeStyle='rgba(26,197,176,1)'; ccCtx.lineWidth=2;
+     ccCtx.arc(mx,my,8,0,2*Math.PI); ccCtx.stroke();
+     requestAnimationFrame(drawCursorEffect);
+   }
+   drawCursorEffect();
+
+   // GSAP Scroll Animations
+   gsap.registerPlugin(ScrollTrigger);
+   gsap.utils.toArray('.project-card').forEach((el,i)=>{
+     gsap.from(el,{
+       scrollTrigger:{ trigger:el, start:'top 90%' },
+       opacity:0, y:50,
+       duration:0.8, delay:i*0.1, ease:'back.out(1.5)'
+     });
+   });
+ </script>
+</body>
+</html>
